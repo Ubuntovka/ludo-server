@@ -5,8 +5,16 @@
 </head>
 <body>
 
-<button onclick="sendMessage()">
-  Send Message
+<button onclick="rollDice()">
+  Roll Dice
+</button>
+
+<button onclick="createGame()">
+  Create a game
+</button>
+
+<button onclick="moveSelection()">
+  Move Selection
 </button>
 
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
@@ -18,13 +26,31 @@
     console.log('CONNECTED');
   });
 
-  socket.on('message', (data) => {
+
+
+  socket.on('diceRollTrigger', (data) => {
     console.log('MESSAGE FROM SERVER:', data);
   });
 
-  function sendMessage() {
+  function rollDice() {
     console.log('send');
-    socket.emit('message', 'roll a dice');
+    socket.emit('diceRollTrigger');
+  }
+
+
+  function createGame() {
+    console.log('asked to create a game');
+    socket.emit('createGame', '4');
+  }
+
+
+  socket.on('moveSelection', (data) => {
+    console.log('MESSAGE FROM SERVER:', data);
+  });
+
+  function moveSelection() {
+    console.log('move selection');
+    socket.emit('moveSelection');
   }
 </script>
 
